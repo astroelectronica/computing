@@ -1,0 +1,8 @@
+# Python packages needed by send_system_stats.py
+# Install with:  pip install -r requirements.txt
+
+# Reads CPU, RAM, disk, network, temperature, battery, uptime...
+psutil>=5.9.0
+
+# USB (serial port) communication with the Explorer 16/32 board
+pyserial>=3.5
