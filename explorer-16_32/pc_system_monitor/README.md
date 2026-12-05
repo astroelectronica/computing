@@ -366,4 +366,4 @@ Minor problems detected while documenting the code. None of them prevents normal
 
 ## 12. License
 
-No license has been defined yet. Add a `LICENSE` file (for example MIT or GPL-3.0) before publishing or accepting contributions.
+This project is released under the MIT License.
