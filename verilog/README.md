@@ -5,8 +5,8 @@ simulated and inspected in **OpenCircuitX**, using **Icarus Verilog**
 as the simulation back-end.
 
 Each example is a complete, runnable mini-project with the same
-four-file structure, a detailed `README.md`, a design module, a
-testbench and an `.ocxproj` project file.
+four-file structure: a design module, a testbench, an `.ocxproj`
+project file and a detailed `README.md`.
 
 The goal of this repository is **learning by doing**: every example
 introduces one or two new Verilog constructs and one new hardware
@@ -23,7 +23,6 @@ verilog/
 ├── NAND/
 ├── NOR/
 ├── XOR/
-├── EXOR/              (alias of XOR)
 ├── XNOR/
 ├── NOT/
 ├── HALF_ADDER/
@@ -50,13 +49,20 @@ Each folder contains exactly the same four files:
 
 | Tool | Role | Source |
 |---|---|---|
-| **OpenCircuitX** | HDL editor, project manager, waveform viewer | Open-source GUI front-end |
-| **Icarus Verilog** | Verilog compiler and simulator | Included in OSS CAD Suite |
-| **OSS CAD Suite** | Bundle with Icarus Verilog, Yosys, nextpnr, etc. | https://github.com/YosysHQ/oss-cad-suite-build |
+| **OpenCircuitX** | HDL editor, project manager, waveform viewer | [github.com/openlab-x/OpenCircuitX](https://github.com/openlab-x/OpenCircuitX) |
+| **Icarus Verilog** | Verilog compiler and simulator | [iverilog.icarus.com](http://iverilog.icarus.com/) |
+| **OSS CAD Suite** | Bundle with Icarus Verilog, Yosys, nextpnr, etc. | [github.com/YosysHQ/oss-cad-suite-build](https://github.com/YosysHQ/oss-cad-suite-build) |
 
 `OpenCircuitX` does not ship Icarus Verilog by itself. You need to
 install **OSS CAD Suite** (or Icarus Verilog separately) and point
 OpenCircuitX to `iverilog.exe` and `vvp.exe` in **Tools > Settings**.
+
+Typical OSS CAD Suite paths on Windows:
+
+```text
+C:\oss-cad-suite\bin\iverilog.exe
+C:\oss-cad-suite\bin\vvp.exe
+```
 
 ---
 
@@ -91,25 +97,29 @@ file**, not by opening a `.v` file on its own.
 | 3 | `NAND` | `nand_gate` | `a`, `b` | `y` | `~(a & b)` | 20 ns | 80 ns |
 | 4 | `NOR` | `nor_gate` | `a`, `b` | `y` | `~(a \| b)` | 20 ns | 80 ns |
 | 5 | `XOR` | `xor_gate` | `a`, `b` | `y` | `a ^ b` | 20 ns | 80 ns |
-| 6 | `EXOR` | `exor_gate` | `a`, `b` | `y` | `a ^ b` (alias of XOR) | 20 ns | 80 ns |
-| 7 | `XNOR` | `xnor_gate` | `a`, `b` | `y` | `~(a ^ b)` | 20 ns | 80 ns |
-| 8 | `NOT` | `not_gate` | `a` | `y` | `~a` | 20 ns | 40 ns |
+| 6 | `XNOR` | `xnor_gate` | `a`, `b` | `y` | `~(a ^ b)` | 20 ns | 80 ns |
+| 7 | `NOT` | `not_gate` | `a` | `y` | `~a` | 20 ns | 40 ns |
+
+> **Note on EXOR**: EXOR (Exclusive OR) is another name for XOR.
+> Both terms refer to the same logic function. There is no separate
+> `EXOR` folder because it would be a duplicate of `XOR`. The Verilog
+> operator for both is `^`.
 
 ### Functional blocks (combinational)
 
 | # | Folder | Module | Inputs | Outputs | Function | Test slot | Duration |
 |---:|---|---|---|---|---|---|---|
-| 9 | `HALF_ADDER` | `half_adder` | `a`, `b` | `sum`, `carry` | `a + b` (1 bit) | 20 ns | 80 ns |
-| 10 | `FULL_ADDER` | `full_adder` | `a`, `b`, `cin` | `sum`, `cout` | `a + b + cin` (1 bit) | 20 ns | 160 ns |
-| 11 | `ADDER_4BITS` | `adder_4bits` | `a[3:0]`, `b[3:0]`, `cin` | `sum[3:0]`, `cout` | 4-bit ripple-carry adder | 20 ns | 200 ns |
-| 12 | `ADDER_PARAM` | `adder_param` | `a[W-1:0]`, `b[W-1:0]`, `cin` | `sum[W-1:0]`, `cout` | Parameterizable N-bit adder | 20 ns | 140 ns |
+| 8 | `HALF_ADDER` | `half_adder` | `a`, `b` | `sum`, `carry` | `a + b` (1 bit) | 20 ns | 80 ns |
+| 9 | `FULL_ADDER` | `full_adder` | `a`, `b`, `cin` | `sum`, `cout` | `a + b + cin` (1 bit) | 20 ns | 160 ns |
+| 10 | `ADDER_4BITS` | `adder_4bits` | `a[3:0]`, `b[3:0]`, `cin` | `sum[3:0]`, `cout` | 4-bit ripple-carry adder | 20 ns | 200 ns |
+| 11 | `ADDER_PARAM` | `adder_param` | `a[W-1:0]`, `b[W-1:0]`, `cin` | `sum[W-1:0]`, `cout` | Parameterizable N-bit adder | 20 ns | 140 ns |
 
 ### Sequential blocks
 
 | # | Folder | Module | Inputs | Outputs | Function | Test slot | Duration |
 |---:|---|---|---|---|---|---|---|
-| 13 | `COUNTER_4BITS` | `counter_4bits` | `clk`, `rst`, `en` | `q[3:0]` | 4-bit up counter, async reset | 10 ns | ≈320 ns |
-| 14 | `ACCUMULATOR` | `accumulator` | `clk`, `rst`, `en`, `din[W-1:0]` | `acc[W-1:0]` | `acc <= acc + din` | 10 ns | 140 ns |
+| 12 | `COUNTER_4BITS` | `counter_4bits` | `clk`, `rst`, `en` | `q[3:0]` | 4-bit up counter, async reset | 10 ns | ≈320 ns |
+| 13 | `ACCUMULATOR` | `accumulator` | `clk`, `rst`, `en`, `din[W-1:0]` | `acc[W-1:0]` | `acc <= acc + din` | 10 ns | 140 ns |
 
 ---
 
@@ -122,15 +132,14 @@ file**, not by opening a `.v` file on its own.
 | 3 | `NAND` | `~(...)` operator | Universal gate, inverted output |
 | 4 | `NOR` | `~(...)` operator | Universal gate, dual of NAND |
 | 5 | `XOR` | `^` operator | Inequality detector, parity |
-| 6 | `EXOR` | (same as XOR) | Terminology: EXOR = XOR |
-| 7 | `XNOR` | `~(a ^ b)` | Equality detector, complement of XOR |
-| 8 | `NOT` | `~a` (single input) | Inverter, only 1-input gate |
-| 9 | `HALF_ADDER` | **Two outputs** in one module | First functional block (XOR + AND) |
-| 10 | `FULL_ADDER` | **Three inputs**, internal `wire` | Chainable adder, majority function |
-| 11 | `ADDER_4BITS` | **Multi-bit buses**, **`generate`**, **`genvar`**, **two modules in one file** | Ripple-carry adder, bit-select, carry chain |
-| 12 | `ADDER_PARAM` | **`parameter`**, **`#(.WIDTH(n))`**, **two instances of the same module** | Width-independent RTL |
-| 13 | `COUNTER_4BITS` | **`always @(posedge clk)`**, **clock generator in testbench** | Sequential logic, async reset, synchronous enable, wrap-around |
-| 14 | `ACCUMULATOR` | **`{WIDTH{1'b0}}`** (replication), **`always @(posedge clk or posedge rst)`** | Register + arithmetic, `acc <= acc + din`, truncation |
+| 6 | `XNOR` | `~(a ^ b)` | Equality detector, complement of XOR |
+| 7 | `NOT` | `~a` (single input) | Inverter, only 1-input gate |
+| 8 | `HALF_ADDER` | **Two outputs** in one module | First functional block (XOR + AND) |
+| 9 | `FULL_ADDER` | **Three inputs**, internal `wire` | Chainable adder, majority function |
+| 10 | `ADDER_4BITS` | **Multi-bit buses**, **`generate`**, **`genvar`**, **two modules in one file** | Ripple-carry adder, bit-select, carry chain |
+| 11 | `ADDER_PARAM` | **`parameter`**, **`#(.WIDTH(n))`**, **two instances of the same module** | Width-independent RTL |
+| 12 | `COUNTER_4BITS` | **`always @(posedge clk)`**, **clock generator in testbench** | Sequential logic, async reset, synchronous enable, wrap-around |
+| 13 | `ACCUMULATOR` | **`{WIDTH{1'b0}}`** (replication), **`always @(posedge clk or posedge rst)`** | Register + arithmetic, `acc <= acc + din`, truncation |
 
 ---
 
@@ -139,7 +148,7 @@ file**, not by opening a `.v` file on its own.
 The examples are ordered so that each one builds on the previous ones.
 The recommended order is:
 
-### Phase 1 — Combinational basics (1–8)
+### Phase 1 — Combinational basics (1–7)
 
 Learn the `assign` statement, the basic operators (`&`, `|`, `~`, `^`)
 and the truth tables of the two-input gates. At the end of this phase
@@ -149,9 +158,9 @@ you should be able to:
 - write a testbench that walks through all four input combinations;
 - read a waveform and check it against a truth table.
 
-Examples: `AND`, `OR`, `NAND`, `NOR`, `XOR`, `EXOR`, `XNOR`, `NOT`.
+Examples: `AND`, `OR`, `NAND`, `NOR`, `XOR`, `XNOR`, `NOT`.
 
-### Phase 2 — Functional blocks (9–12)
+### Phase 2 — Functional blocks (8–11)
 
 Move from single gates to **blocks with more than one output** and
 **multi-bit buses**. Learn the difference between scalar and vector
@@ -160,7 +169,7 @@ width-independent with `parameter`.
 
 Examples: `HALF_ADDER` → `FULL_ADDER` → `ADDER_4BITS` → `ADDER_PARAM`.
 
-### Phase 3 — Sequential logic (13–14)
+### Phase 3 — Sequential logic (12–13)
 
 Introduce the clock, the asynchronous reset and the synchronous enable.
 At the end of this phase you should be able to:
@@ -265,7 +274,6 @@ generate.
 | 2-input NAND | `NAND` | ✅ Complete, verified |
 | 2-input NOR | `NOR` | ✅ Complete, verified |
 | 2-input XOR | `XOR` | ✅ Complete, verified |
-| 2-input EXOR (alias) | `EXOR` | ✅ Complete, verified |
 | 2-input XNOR | `XNOR` | ✅ Complete, verified |
 | NOT (inverter) | `NOT` | ✅ Complete, verified |
 | Half-adder | `HALF_ADDER` | ✅ Complete, verified |
