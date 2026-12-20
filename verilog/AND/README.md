@@ -284,6 +284,12 @@ Therefore:
 
 This confirms that the AND gate is working correctly.
 
+### Simulation screenshot
+
+The image below shows the result of the simulation in OpenCircuitX.
+
+![AND gate simulation result](and_gate.png)
+
 In the Waveform tab, add or inspect these signals:
 
 ```text
