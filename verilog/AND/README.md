@@ -8,7 +8,8 @@ This is a minimal, complete OpenCircuitX example that demonstrates:
 - writing a Verilog testbench for Icarus Verilog;
 - generating a VCD waveform file;
 - running the simulation from OpenCircuitX with **F6**;
-- inspecting the result in the **Waveform** tab.
+- inspecting the result in the **Waveform** tab;
+- exporting the simulation results to a CSV file.
 
 The design is a single 2-input AND gate:
 
@@ -63,6 +64,7 @@ AND\
 ├── tb_and_gate.vcd       Generated VCD waveform file
 ├── tb_and_gate.vvp       Compiled simulation binary
 ├── and_gate.ocxwave      OpenCircuitX waveform session
+├── and_gate.csv          Exported simulation data (signals vs. time)
 └── and_gate.png          Screenshot of the simulation result
 ```
 
@@ -79,7 +81,7 @@ the design and the testbench.
 
 ### Generated files
 
-The last four files in the list above are **generated automatically** by
+The last five files in the list above are **generated automatically** by
 Icarus Verilog or by OpenCircuitX when you run the simulation. They are
 included in the repository so that anyone can inspect the result without
 having to re-run the simulation.
@@ -89,11 +91,40 @@ having to re-run the simulation.
 | `tb_and_gate.vcd` | Icarus Verilog (`$dumpfile`) | Recorded signal changes; loaded by OpenCircuitX for the Waveform tab |
 | `tb_and_gate.vvp` | Icarus Verilog (`iverilog -o`) | Compiled simulation binary; can be run with `vvp tb_and_gate.vvp` |
 | `and_gate.ocxwave` | OpenCircuitX | Saved waveform session (signals added, zoom, cursors, etc.) |
+| `and_gate.csv` | OpenCircuitX (export) | Exported simulation data: signal values vs. time, in CSV format |
 | `and_gate.png` | OpenCircuitX or screenshot tool | Image of the schematic or the waveform, for quick reference |
 
 These files are **not required** for the design to work; they are
 artifacts of a simulation run. If you modify the testbench or the
 design, they will be regenerated on the next **F6**.
+
+### About `and_gate.csv`
+
+The CSV file is the **tabular version of the simulation result**,
+exported from OpenCircuitX's Waveform viewer (usually with *File >
+Export* or *Save As CSV*). It contains one row per timestamp and one
+column per signal, so the data can be opened in Excel, LibreOffice
+Calc, Python (`pandas`, `numpy`) or any other tool that reads CSV.
+
+For this example, the CSV is expected to contain four rows, one for
+each stimulus interval, with the values of `a`, `b` and `y`:
+
+```csv
+time_ns,a,b,y
+0,0,0,0
+20,0,1,0
+40,1,0,0
+60,1,1,1
+```
+
+(The exact column names and time units depend on the exporter settings
+in OpenCircuitX; some exports use `Time (ns)`, `a (V)`, etc. The
+important content is the same: the value of `y` is `1` only in the
+last interval, when `a = 1` and `b = 1`.)
+
+If your `and_gate.csv` uses a different format (for example, one column
+per timestamp with the signal names in the header), the values are
+still the same. Open it in a text editor or in a spreadsheet to check.
 
 ---
 
@@ -272,6 +303,9 @@ y  ________/----
 The exact drawing depends on the waveform viewer, but the important point is
 that `y` is high only while both `a` and `b` are high.
 
+The same result can be verified in `and_gate.csv`: the row with `a = 1`
+and `b = 1` is the only one with `y = 1`.
+
 ---
 
 ## Why the RTL View does not show a schematic
@@ -334,6 +368,14 @@ In this example, that happens during the final 20 ns.
 Check the stimulus timing. In this example, the `11` combination is held
 for exactly 20 ns before `$finish`.
 
+### `and_gate.csv` is missing or empty
+
+The CSV is generated manually from the Waveform tab (usually via
+*File > Export* or *Save As CSV*). If it is missing, open the project,
+run the simulation with **F6**, add the signals `a`, `b` and `y` to the
+waveform, and export again. If it is empty, check that the waveform
+contains the signals before exporting.
+
 ---
 
 ## Optional: command-line verification
@@ -363,7 +405,7 @@ and_gate.v  +  tb_and_gate.v
    Icarus Verilog
         │
         ▼
-   tb_and_gate.vcd
+   tb_and_gate.vcd  ──►  and_gate.csv
         │
         ▼
  OpenCircuitX Waveform tab
