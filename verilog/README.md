@@ -30,7 +30,11 @@ verilog/
 ├── ADDER_4BITS/
 ├── ADDER_PARAM/
 ├── COUNTER_4BITS/
-└── ACCUMULATOR/
+├── ACCUMULATOR/
+├── ALU_PARAM/
+├── FSM_101/
+├── FSM_ALU_CTRL/
+└── SEQ_MULT/
 ```
 
 Each folder contains exactly the same four files:
@@ -52,6 +56,7 @@ Each folder contains exactly the same four files:
 | **OpenCircuitX** | HDL editor, project manager, waveform viewer | [github.com/openlab-x/OpenCircuitX](https://github.com/openlab-x/OpenCircuitX) |
 | **Icarus Verilog** | Verilog compiler and simulator | [iverilog.icarus.com](http://iverilog.icarus.com/) |
 | **OSS CAD Suite** | Bundle with Icarus Verilog, Yosys, nextpnr, etc. | [github.com/YosysHQ/oss-cad-suite-build](https://github.com/YosysHQ/oss-cad-suite-build) |
+| **QSPICE** | Mixed-signal circuit simulator (for Verilog integration) | [qspice.com](https://www.qspice.com/) |
 
 `OpenCircuitX` does not ship Icarus Verilog by itself. You need to
 install **OSS CAD Suite** (or Icarus Verilog separately) and point
@@ -113,13 +118,22 @@ file**, not by opening a `.v` file on its own.
 | 9 | `FULL_ADDER` | `full_adder` | `a`, `b`, `cin` | `sum`, `cout` | `a + b + cin` (1 bit) | 20 ns | 160 ns |
 | 10 | `ADDER_4BITS` | `adder_4bits` | `a[3:0]`, `b[3:0]`, `cin` | `sum[3:0]`, `cout` | 4-bit ripple-carry adder | 20 ns | 200 ns |
 | 11 | `ADDER_PARAM` | `adder_param` | `a[W-1:0]`, `b[W-1:0]`, `cin` | `sum[W-1:0]`, `cout` | Parameterizable N-bit adder | 20 ns | 140 ns |
+| 12 | `ALU_PARAM` | `alu_param` | `a[W-1:0]`, `b[W-1:0]`, `op[1:0]` | `y[W-1:0]`, `zero`, `carry`, `overflow`, `sign` | Parameterizable N-bit ALU (SUM, SUB, AND, OR) | 20 ns | 260 ns |
 
 ### Sequential blocks
 
 | # | Folder | Module | Inputs | Outputs | Function | Test slot | Duration |
 |---:|---|---|---|---|---|---|---|
-| 12 | `COUNTER_4BITS` | `counter_4bits` | `clk`, `rst`, `en` | `q[3:0]` | 4-bit up counter, async reset | 10 ns | ≈320 ns |
-| 13 | `ACCUMULATOR` | `accumulator` | `clk`, `rst`, `en`, `din[W-1:0]` | `acc[W-1:0]` | `acc <= acc + din` | 10 ns | 140 ns |
+| 13 | `COUNTER_4BITS` | `counter_4bits` | `clk`, `rst`, `en` | `q[3:0]` | 4-bit up counter, async reset | 10 ns | ≈320 ns |
+| 14 | `ACCUMULATOR` | `accumulator` | `clk`, `rst`, `en`, `din[W-1:0]` | `acc[W-1:0]` | `acc <= acc + din` | 10 ns | 140 ns |
+
+### FSM and control-unit examples
+
+| # | Folder | Module | Inputs | Outputs | Function | Test slot | Duration |
+|---:|---|---|---|---|---|---|---|
+| 15 | `FSM_101` | `fsm_101` | `clk`, `rst`, `din` | `dout` | Moore FSM: detects "101" on serial input | 10 ns | 170 ns |
+| 16 | `FSM_ALU_CTRL` | `fsm_alu_ctrl` | `clk`, `rst`, `din[W-1:0]` | `acc[W-1:0]`, `busy` | FSM reads ALU `carry` (borrow) to decide when to add | 10 ns | 132 ns |
+| 17 | `SEQ_MULT` | `seq_mult` | `clk`, `rst`, `start`, `a_in[W-1:0]`, `b_in[W-1:0]` | `p_out[2W-1:0]`, `busy`, `done` | Sequential shift-and-add multiplier (control unit + datapath) | 10 ns | ≈310 ns |
 
 ---
 
@@ -138,8 +152,12 @@ file**, not by opening a `.v` file on its own.
 | 9 | `FULL_ADDER` | **Three inputs**, internal `wire` | Chainable adder, majority function |
 | 10 | `ADDER_4BITS` | **Multi-bit buses**, **`generate`**, **`genvar`**, **two modules in one file** | Ripple-carry adder, bit-select, carry chain |
 | 11 | `ADDER_PARAM` | **`parameter`**, **`#(.WIDTH(n))`**, **two instances of the same module** | Width-independent RTL |
-| 12 | `COUNTER_4BITS` | **`always @(posedge clk)`**, **clock generator in testbench** | Sequential logic, async reset, synchronous enable, wrap-around |
-| 13 | `ACCUMULATOR` | **`{WIDTH{1'b0}}`** (replication), **`always @(posedge clk or posedge rst)`** | Register + arithmetic, `acc <= acc + din`, truncation |
+| 12 | `ALU_PARAM` | **`always @(*)`, `case`, `localparam`** | Multi-operation ALU with flags (carry, overflow, zero, sign) |
+| 13 | `COUNTER_4BITS` | **`always @(posedge clk)`**, **clock generator in testbench** | Sequential logic, async reset, synchronous enable, wrap-around |
+| 14 | `ACCUMULATOR` | **`{WIDTH{1'b0}}`** (replication), **`always @(posedge clk or posedge rst)`** | Register + arithmetic, `acc <= acc + din`, truncation |
+| 15 | `FSM_101` | **Two-always-block FSM pattern** | Moore FSM, state encoding with `localparam`, overlap handling |
+| 16 | `FSM_ALU_CTRL` | **Sub-module instantiation** (`alu_param` inside `fsm_alu_ctrl`) | FSM reading datapath flags (control unit + datapath interaction) |
+| 17 | `SEQ_MULT` | **`$clog2`**, event-based testbench (`@(posedge done)`), `$display` | Control unit + datapath architecture, shift-and-add algorithm, multi-cycle operation |
 
 ---
 
@@ -160,26 +178,30 @@ you should be able to:
 
 Examples: `AND`, `OR`, `NAND`, `NOR`, `XOR`, `XNOR`, `NOT`.
 
-### Phase 2 — Functional blocks (8–11)
+### Phase 2 — Functional blocks and buses (8–12)
 
-Move from single gates to **blocks with more than one output** and
-**multi-bit buses**. Learn the difference between scalar and vector
-ports, the `generate` construct, and how to make a module
-width-independent with `parameter`.
+Move from single gates to **blocks with more than one output**,
+**multi-bit buses**, **`generate`** loops, **`parameter`** and
+**`case`/`always @(*)`**.
 
-Examples: `HALF_ADDER` → `FULL_ADDER` → `ADDER_4BITS` → `ADDER_PARAM`.
+Examples: `HALF_ADDER` → `FULL_ADDER` → `ADDER_4BITS` → `ADDER_PARAM`
+→ `ALU_PARAM`.
 
-### Phase 3 — Sequential logic (12–13)
+### Phase 3 — Sequential logic (13–14)
 
 Introduce the clock, the asynchronous reset and the synchronous enable.
-At the end of this phase you should be able to:
-
-- write an `always @(posedge clk or posedge rst)` block;
-- generate a clock in a testbench with `always #5 clk = ~clk;`;
-- distinguish combinational from sequential logic;
-- combine a register with arithmetic (`acc <= acc + din`).
+Learn to write `always @(posedge clk)` blocks and generate clocks in
+the testbench.
 
 Examples: `COUNTER_4BITS` → `ACCUMULATOR`.
+
+### Phase 4 — FSM and control (15–17)
+
+Introduce the **finite state machine** (two-always-block pattern),
+**state encoding with `localparam`**, **FSM reading datapath flags**,
+and the **control unit + datapath architecture**.
+
+Examples: `FSM_101` → `FSM_ALU_CTRL` → `SEQ_MULT`.
 
 ---
 
@@ -238,6 +260,26 @@ version control.
 
 ---
 
+## Integration with QSPICE (planned)
+
+The Verilog modules in this repository are also intended to be used as
+**O-Device** blocks inside **QSPICE** schematics. The general procedure
+is:
+
+1. Draw a hierarchical symbol in QSPICE and set its type to `Ø(.dll)`.
+2. Add the same ports as the Verilog module (name, direction, data type).
+3. Generate the C++ template with **Verilog Interface → Create C++ .DLL
+   Main Template**.
+4. Compile the Verilog to a DLL with **F5** (or **Compile Verilog to
+   C++**).
+5. Place the `.dll` next to the `.qsch` schematic and simulate with
+   **`.tran`**.
+
+A dedicated QSPICE example folder will be added to demonstrate this
+integration for the `AND` gate and the `FSM_101` detector.
+
+---
+
 ## Known limitations of OpenCircuitX
 
 | Limitation | Impact | Workaround |
@@ -280,8 +322,12 @@ generate.
 | Full-adder | `FULL_ADDER` | ✅ Complete, verified |
 | 4-bit ripple-carry adder | `ADDER_4BITS` | ✅ Complete, verified |
 | Parameterizable N-bit adder | `ADDER_PARAM` | ✅ Complete, verified |
+| Parameterizable N-bit ALU | `ALU_PARAM` | ✅ Complete, verified |
 | 4-bit up counter | `COUNTER_4BITS` | ✅ Complete, verified |
 | Parameterizable N-bit accumulator | `ACCUMULATOR` | ✅ Complete, verified |
+| Moore FSM: "101" detector | `FSM_101` | ✅ Complete, verified |
+| FSM + ALU conditional accumulator | `FSM_ALU_CTRL` | ✅ Complete, verified |
+| Sequential multiplier (control + datapath) | `SEQ_MULT` | ✅ Complete, verified |
 
 ---
 
@@ -292,15 +338,12 @@ would be added following the same four-file pattern:
 
 - **Parametrizable up/down counter** (introduces `up_down` input and
   conditional increment/decrement).
-- **Parametrizable ALU** (introduces `case` and a `localparam` for
-  opcodes).
-- **Finite state machine** (introduces the two-`always`-block pattern
-  and `localparam` for states).
-- **Sequential multiplier** (shift-and-add, uses the accumulator as a
-  building block).
 - **Register file** (introduces `reg [W-1:0] mem [0:D-1]`, indexed
   access).
 - **FIFO** (introduces pointers, full/empty flags).
+- **Simple CPU** (control unit + datapath + register file + program
+  counter).
+- **Signed multiplier** (handles sign bit and product correction).
 
 Each one would follow the same four-file structure and the same
 `README.md` template.
@@ -320,3 +363,4 @@ All examples are released under the MIT License.
 - [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build)
 - [Yosys](https://yosyshq.net/yosys/)
 - [netlistsvg](https://github.com/nturley/netlistsvg)
+- [QSPICE](https://www.qspice.com/)
