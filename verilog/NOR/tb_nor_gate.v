@@ -37,3 +37,4 @@ module tb_nor_gate;
     end
 
 endmodule
+
