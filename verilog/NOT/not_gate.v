@@ -10,3 +10,4 @@ module not_gate (
     assign y = ~a;
 
 endmodule
+
