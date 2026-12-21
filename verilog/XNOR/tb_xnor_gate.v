@@ -37,3 +37,4 @@ module tb_xnor_gate;
     end
 
 endmodule
+

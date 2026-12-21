@@ -1,0 +1,70 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1539-g2693dd32b)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "C:\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\iverilog\lib\ivl\va_math.vpi";
+S_0000022e48df95c0 .scope module, "tb_xnor_gate" "tb_xnor_gate" 2 3;
+ .timescale -9 -12;
+v0000022e48dfbd40_0 .var "a", 0 0;
+v0000022e48e8b840_0 .var "b", 0 0;
+v0000022e48e8b8e0_0 .net "y", 0 0, L_0000022e48df8ba0;  1 drivers
+S_0000022e48dfbb10 .scope module, "DUT" "xnor_gate" 2 10, 3 5 0, S_0000022e48df95c0;
+ .timescale -9 -12;
+    .port_info 0 /INPUT 1 "a";
+    .port_info 1 /INPUT 1 "b";
+    .port_info 2 /OUTPUT 1 "y";
+L_0000022e48dfbde0 .functor XOR 1, v0000022e48dfbd40_0, v0000022e48e8b840_0, C4<0>, C4<0>;
+L_0000022e48df8ba0 .functor NOT 1, L_0000022e48dfbde0, C4<0>, C4<0>, C4<0>;
+v0000022e48e13560_0 .net *"_ivl_0", 0 0, L_0000022e48dfbde0;  1 drivers
+v0000022e48e130e0_0 .net "a", 0 0, v0000022e48dfbd40_0;  1 drivers
+v0000022e48df8b00_0 .net "b", 0 0, v0000022e48e8b840_0;  1 drivers
+v0000022e48dfbca0_0 .net "y", 0 0, L_0000022e48df8ba0;  alias, 1 drivers
+    .scope S_0000022e48df95c0;
+T_0 ;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000022e48dfbd40_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000022e48e8b840_0, 0, 1;
+    %end;
+    .thread T_0;
+    .scope S_0000022e48df95c0;
+T_1 ;
+    %vpi_call 2 25 "$dumpfile", "tb_xnor_gate.vcd" {0 0 0};
+    %vpi_call 2 26 "$dumpvars", 32'sb00000000000000000000000000000000, S_0000022e48df95c0 {0 0 0};
+    %end;
+    .thread T_1;
+    .scope S_0000022e48df95c0;
+T_2 ;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000022e48dfbd40_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000022e48e8b840_0, 0, 1;
+    %delay 20000, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000022e48dfbd40_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000022e48e8b840_0, 0, 1;
+    %delay 20000, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000022e48dfbd40_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000022e48e8b840_0, 0, 1;
+    %delay 20000, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000022e48dfbd40_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000022e48e8b840_0, 0, 1;
+    %delay 20000, 0;
+    %vpi_call 2 36 "$finish" {0 0 0};
+    %end;
+    .thread T_2;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "C:\AE\verilog\XNOR\tb_xnor_gate.v";
+    "C:\AE\verilog\XNOR\xnor_gate.v";
