@@ -2,7 +2,7 @@
 Version=1.0
 ProjectName=or_gate
 Created=
-LastModified=2026-12-20 17:23:52
+LastModified=2026-12-21 14:43:06
 Author=
 Company=
 Description=Minimal 2-input OR gate with Icarus Verilog testbench

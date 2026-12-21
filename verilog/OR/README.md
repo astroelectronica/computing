@@ -399,3 +399,4 @@ or_gate.v  +  tb_or_gate.v
 
 Expected result: `y` is low only when `a` and `b` are both low; otherwise
 `y` is high.
+
