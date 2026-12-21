@@ -1,0 +1,75 @@
+$date
+	Mon Dec 21 19:24:04 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module tb_full_adder $end
+$var wire 1 ! sum $end
+$var wire 1 " cout $end
+$var reg 1 # a $end
+$var reg 1 $ b $end
+$var reg 1 % cin $end
+$scope module DUT $end
+$var wire 1 # a $end
+$var wire 1 $ b $end
+$var wire 1 & c1 $end
+$var wire 1 ' c2 $end
+$var wire 1 % cin $end
+$var wire 1 " cout $end
+$var wire 1 ( s1 $end
+$var wire 1 ! sum $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+0(
+0'
+0&
+0%
+0$
+0#
+0"
+0!
+$end
+#20000
+1!
+1%
+#40000
+1(
+0%
+1$
+#60000
+1"
+0!
+1'
+1%
+#80000
+0"
+1!
+0'
+0%
+0$
+1#
+#100000
+1"
+0!
+1'
+1%
+#120000
+0'
+0(
+1&
+0%
+1$
+#140000
+1!
+1%
+#160000

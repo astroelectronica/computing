@@ -1,0 +1,119 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1539-g2693dd32b)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "C:\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\iverilog\lib\ivl\va_math.vpi";
+S_0000027938fab4e0 .scope module, "tb_full_adder" "tb_full_adder" 2 3;
+ .timescale -9 -12;
+v0000027938fad050_0 .var "a", 0 0;
+v0000027938fad0f0_0 .var "b", 0 0;
+v0000027938fad190_0 .var "cin", 0 0;
+v0000027938fad230_0 .net "cout", 0 0, L_0000027938faa170;  1 drivers
+v0000027939044010_0 .net "sum", 0 0, L_0000027938fa9d80;  1 drivers
+S_0000027938facec0 .scope module, "DUT" "full_adder" 2 12, 3 11 0, S_0000027938fab4e0;
+ .timescale -9 -12;
+    .port_info 0 /INPUT 1 "a";
+    .port_info 1 /INPUT 1 "b";
+    .port_info 2 /INPUT 1 "cin";
+    .port_info 3 /OUTPUT 1 "sum";
+    .port_info 4 /OUTPUT 1 "cout";
+L_0000027938fa9f40 .functor XOR 1, v0000027938fad050_0, v0000027938fad0f0_0, C4<0>, C4<0>;
+L_0000027938faa090 .functor AND 1, v0000027938fad050_0, v0000027938fad0f0_0, C4<1>, C4<1>;
+L_0000027938fa9d80 .functor XOR 1, L_0000027938fa9f40, v0000027938fad190_0, C4<0>, C4<0>;
+L_0000027938faa2c0 .functor AND 1, L_0000027938fa9f40, v0000027938fad190_0, C4<1>, C4<1>;
+L_0000027938faa170 .functor OR 1, L_0000027938faa090, L_0000027938faa2c0, C4<0>, C4<0>;
+v0000027938fab670_0 .net "a", 0 0, v0000027938fad050_0;  1 drivers
+v0000027938fc30e0_0 .net "b", 0 0, v0000027938fad0f0_0;  1 drivers
+v0000027938fc3560_0 .net "c1", 0 0, L_0000027938faa090;  1 drivers
+v0000027938fab0c0_0 .net "c2", 0 0, L_0000027938faa2c0;  1 drivers
+v0000027938fa9a90_0 .net "cin", 0 0, v0000027938fad190_0;  1 drivers
+v0000027938fa9830_0 .net "cout", 0 0, L_0000027938faa170;  alias, 1 drivers
+v0000027938fabd50_0 .net "s1", 0 0, L_0000027938fa9f40;  1 drivers
+v0000027938fabdf0_0 .net "sum", 0 0, L_0000027938fa9d80;  alias, 1 drivers
+    .scope S_0000027938fab4e0;
+T_0 ;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000027938fad050_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000027938fad0f0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000027938fad190_0, 0, 1;
+    %end;
+    .thread T_0;
+    .scope S_0000027938fab4e0;
+T_1 ;
+    %vpi_call 2 30 "$dumpfile", "tb_full_adder.vcd" {0 0 0};
+    %vpi_call 2 31 "$dumpvars", 32'sb00000000000000000000000000000000, S_0000027938fab4e0 {0 0 0};
+    %end;
+    .thread T_1;
+    .scope S_0000027938fab4e0;
+T_2 ;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000027938fad050_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000027938fad0f0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000027938fad190_0, 0, 1;
+    %delay 20000, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000027938fad050_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000027938fad0f0_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000027938fad190_0, 0, 1;
+    %delay 20000, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000027938fad050_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000027938fad0f0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000027938fad190_0, 0, 1;
+    %delay 20000, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000027938fad050_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000027938fad0f0_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000027938fad190_0, 0, 1;
+    %delay 20000, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000027938fad050_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000027938fad0f0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000027938fad190_0, 0, 1;
+    %delay 20000, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000027938fad050_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000027938fad0f0_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000027938fad190_0, 0, 1;
+    %delay 20000, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000027938fad050_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000027938fad0f0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000027938fad190_0, 0, 1;
+    %delay 20000, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000027938fad050_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000027938fad0f0_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000027938fad190_0, 0, 1;
+    %delay 20000, 0;
+    %vpi_call 2 45 "$finish" {0 0 0};
+    %end;
+    .thread T_2;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "C:\AE\verilog\FULL_ADDER\tb_full_adder.v";
+    "C:\AE\verilog\FULL_ADDER\full_adder.v";
