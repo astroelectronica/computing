@@ -16,3 +16,4 @@ with one or more projects inside, and each project has its own code sources.
 | AE05003 | [Labjack T7](https://github.com/astroelectronica/computing/tree/main/labjack) |
 | AE05004 | [Explorer 16/32](https://github.com/astroelectronica/computing/tree/main/explorer-16_32) |
 | AE05005 | [Verilog](https://github.com/astroelectronica/computing/tree/main/verilog) |
+| AE05006 | [SystemVerilog](https://github.com/astroelectronica/computing/tree/main/systemverilog) |
