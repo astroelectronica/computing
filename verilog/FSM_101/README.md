@@ -1,8 +1,8 @@
-\# OpenCircuitX Verilog Example: Moore FSM — "101" Sequence Detector
+# OpenCircuitX Verilog Example: Moore FSM — "101" Sequence Detector
 
 
 
-\## Overview
+## Overview
 
 
 
@@ -10,33 +10,33 @@ This is a complete OpenCircuitX example that demonstrates:
 
 
 
-\- writing a \*\*finite state machine (FSM)\*\* in Verilog;
+- writing a **finite state machine (FSM)** in Verilog;
 
-\- the \*\*two-always-block pattern\*\* (one sequential for the state
+- the **two-always-block pattern** (one sequential for the state
 
 &#x20; register, one combinational for the next-state and output logic);
 
-\- using \*\*`localparam`\*\* to encode the states with meaningful names;
+- using **`localparam`** to encode the states with meaningful names;
 
-\- \*\*Moore\*\* output: the output depends only on the current state;
+- **Moore** output: the output depends only on the current state;
 
-\- \*\*overlap handling\*\*: after detecting "101", the last bit of the
+- **overlap handling**: after detecting "101", the last bit of the
 
 &#x20; sequence can be reused as the first bit of the next detection;
 
-\- writing a Verilog testbench with a generated clock and a serial
+- writing a Verilog testbench with a generated clock and a serial
 
 &#x20; stimulus;
 
-\- generating a VCD waveform file;
+- generating a VCD waveform file;
 
-\- running the simulation from OpenCircuitX with \*\*F6\*\*;
+- running the simulation from OpenCircuitX with **F6**;
 
-\- inspecting the result in the \*\*Waveform\*\* tab.
+- inspecting the result in the **Waveform** tab.
 
 
 
-The design is a \*\*Moore FSM that detects the sequence "101"\*\* on a
+The design is a **Moore FSM that detects the sequence "101"** on a
 
 serial input `din`:
 
@@ -46,15 +46,15 @@ serial input `din`:
 
 On each rising clock edge, if din is the next bit of the sequence:
 
-&#x20;  S0 (IDLE)    --1--> S1 (GOT\_1)
+&#x20;  S0 (IDLE)    --1--> S1 (GOT_1)
 
-&#x20;  S1 (GOT\_1)   --0--> S2 (GOT\_10)
+&#x20;  S1 (GOT_1)   --0--> S2 (GOT_10)
 
-&#x20;  S2 (GOT\_10)  --1--> S3 (DETECTED)   --> dout = 1
+&#x20;  S2 (GOT_10)  --1--> S3 (DETECTED)   --> dout = 1
 
-&#x20;  S3 (DETECTED)--0--> S2 (GOT\_10)     --> dout = 0 (overlap)
+&#x20;  S3 (DETECTED)--0--> S2 (GOT_10)     --> dout = 0 (overlap)
 
-&#x20;  S3 (DETECTED)--1--> S1 (GOT\_1)      --> dout = 0 (overlap)
+&#x20;  S3 (DETECTED)--1--> S1 (GOT_1)      --> dout = 0 (overlap)
 
 ```
 
@@ -64,25 +64,25 @@ On each rising clock edge, if din is the next bit of the sequence:
 
 
 
-\---
+---
 
 
 
-\## Requirements
+## Requirements
 
 
 
-\### OpenCircuitX
+### OpenCircuitX
 
 
 
-\- OpenCircuitX 1.1.0 or later is recommended.
+- OpenCircuitX 1.1.0 or later is recommended.
 
-\- The example was written for the Icarus Verilog simulation path.
+- The example was written for the Icarus Verilog simulation path.
 
 
 
-\### Simulation tools
+### Simulation tools
 
 
 
@@ -100,7 +100,7 @@ OpenCircuitX needs these two executables:
 
 
 
-The easiest way to obtain both is to install \*\*OSS CAD Suite\*\*, which
+The easiest way to obtain both is to install **OSS CAD Suite**, which
 
 bundles Icarus Verilog, Yosys, nextpnr and other tools in one download.
 
@@ -110,15 +110,15 @@ After installing OSS CAD Suite, configure the paths in OpenCircuitX:
 
 
 
-1\. Open \*\*Tools > Settings\*\*.
+1. Open **Tools > Settings**.
 
-2\. Locate the Icarus Verilog / simulation settings.
+2. Locate the Icarus Verilog / simulation settings.
 
-3\. Point the compiler to `...\\oss-cad-suite\\bin\\iverilog.exe`.
+3. Point the compiler to `...oss-cad-suitebiniverilog.exe`.
 
-4\. Point the runtime to `...\\oss-cad-suite\\bin\\vvp.exe`.
+4. Point the runtime to `...oss-cad-suitebinvvp.exe`.
 
-5\. Save the settings.
+5. Save the settings.
 
 
 
@@ -128,23 +128,23 @@ should find them automatically.
 
 
 
-\---
+---
 
 
 
-\## Project structure
+## Project structure
 
 
 
 ```text
 
-FSM\_101\\
+FSM_101
 
-├── fsm\_101.v          Design module (Moore FSM)
+├── fsm_101.v          Design module (Moore FSM)
 
-├── tb\_fsm\_101.v       Testbench
+├── tb_fsm_101.v       Testbench
 
-├── fsm\_101.ocxproj    OpenCircuitX project file
+├── fsm_101.ocxproj    OpenCircuitX project file
 
 └── README.md          This file
 
@@ -156,17 +156,17 @@ The `.ocxproj` file tells OpenCircuitX:
 
 
 
-\- which language is used;
+- which language is used;
 
-\- which files belong to the project;
+- which files belong to the project;
 
-\- which file is the simulation top level;
+- which file is the simulation top level;
 
-\- how long the simulation should run.
+- how long the simulation should run.
 
 
 
-\*\*Open the project through `fsm\_101.ocxproj`.\*\* Do not open the `.v`
+**Open the project through `fsm_101.ocxproj`.** Do not open the `.v`
 
 files on their own, because the project file defines the relationship
 
@@ -174,19 +174,19 @@ between the design and the testbench.
 
 
 
-\---
+---
 
 
 
-\## Architecture of each file
+## Architecture of each file
 
 
 
-\### `fsm\_101.v`
+### `fsm_101.v`
 
 
 
-This is the design under test. It is a \*\*single module\*\* that
+This is the design under test. It is a **single module** that
 
 implements a Moore FSM with 4 states, 2 state bits, one serial input
 
@@ -196,7 +196,7 @@ and one registered output:
 
 ```verilog
 
-module fsm\_101 (
+module fsm_101 (
 
 &#x20;   input  wire clk,
 
@@ -218,9 +218,9 @@ module fsm\_101 (
 
 
 
-&#x20;   reg \[1:0] state;
+&#x20;   reg [1:0] state;
 
-&#x20;   reg \[1:0] next\_state;
+&#x20;   reg [1:0] next_state;
 
 
 
@@ -228,15 +228,15 @@ module fsm\_101 (
 
 &#x20;       if (rst) state <= S0;
 
-&#x20;       else     state <= next\_state;
+&#x20;       else     state <= next_state;
 
 &#x20;   end
 
 
 
-&#x20;   always @(\*) begin
+&#x20;   always @(*) begin
 
-&#x20;       next\_state = state;
+&#x20;       next_state = state;
 
 &#x20;       dout       = 1'b0;
 
@@ -244,21 +244,21 @@ module fsm\_101 (
 
 &#x20;       case (state)
 
-&#x20;           S0: next\_state = din ? S1 : S0;
+&#x20;           S0: next_state = din ? S1 : S0;
 
-&#x20;           S1: next\_state = din ? S1 : S2;
+&#x20;           S1: next_state = din ? S1 : S2;
 
-&#x20;           S2: next\_state = din ? S3 : S0;
+&#x20;           S2: next_state = din ? S3 : S0;
 
 &#x20;           S3: begin
 
 &#x20;               dout       = 1'b1;
 
-&#x20;               next\_state = din ? S1 : S2;
+&#x20;               next_state = din ? S1 : S2;
 
 &#x20;           end
 
-&#x20;           default: next\_state = S0;
+&#x20;           default: next_state = S0;
 
 &#x20;       endcase
 
@@ -274,19 +274,19 @@ Key points:
 
 
 
-\- \*\*`localparam S0 = 2'b00; ...`\*\*: names for the four states. Unlike
+- **`localparam S0 = 2'b00; ...`**: names for the four states. Unlike
 
 &#x20; `parameter`, these cannot be overridden at instantiation. They are
 
 &#x20; internal constants of the design.
 
-\- \*\*`reg \[1:0] state, next\_state`\*\*: the state register and its next
+- **`reg [1:0] state, next_state`**: the state register and its next
 
 &#x20; value. 2 bits hold 4 states.
 
-\- \*\*First `always` block (sequential)\*\*: `always @(posedge clk or posedge rst)`
+- **First `always` block (sequential)**: `always @(posedge clk or posedge rst)`
 
-&#x20; with `state <= next\_state`. It updates the state register at each
+&#x20; with `state <= next_state`. It updates the state register at each
 
 &#x20; rising clock edge, with an asynchronous reset to `S0`. The
 
@@ -294,15 +294,15 @@ Key points:
 
 &#x20; logic.
 
-\- \*\*Second `always` block (combinational)\*\*: `always @(\*)` that computes
+- **Second `always` block (combinational)**: `always @(*)` that computes
 
-&#x20; `next\_state` and `dout` from `state` and `din`. It uses \*\*blocking
+&#x20; `next_state` and `dout` from `state` and `din`. It uses **blocking
 
-&#x20; assignments `=`\*\*, which is the correct style for combinational
+&#x20; assignments `=`**, which is the correct style for combinational
 
 &#x20; logic.
 
-\- \*\*Defaults\*\*: `next\_state = state;` and `dout = 1'b0;` at the start of
+- **Defaults**: `next_state = state;` and `dout = 1'b0;` at the start of
 
 &#x20; the combinational block. This prevents latch inference and makes the
 
@@ -310,7 +310,7 @@ Key points:
 
 &#x20; is added in the future).
 
-\- \*\*`case (state)`\*\*: selects the transition according to the current
+- **`case (state)`**: selects the transition according to the current
 
 &#x20; state. The `default` branch resets to `S0` (defensive; with 2 bits
 
@@ -318,25 +318,25 @@ Key points:
 
 
 
-\### The two-always-block pattern
+### The two-always-block pattern
 
 
 
-This is the classic \*\*FSM coding template\*\* in Verilog. It separates:
+This is the classic **FSM coding template** in Verilog. It separates:
 
 
 
-\- \*\*what the FSM remembers\*\* (`state`), updated only at clock edges, in
+- **what the FSM remembers** (`state`), updated only at clock edges, in
 
 &#x20; the sequential block;
 
-\- \*\*what the FSM decides\*\* (`next\_state`, `dout`), purely combinational,
+- **what the FSM decides** (`next_state`, `dout`), purely combinational,
 
 &#x20; in the combinational block.
 
 
 
-The alternative style is a \*\*single-always-block\*\* FSM, where both the
+The alternative style is a **single-always-block** FSM, where both the
 
 state register and the output are written inside one
 
@@ -362,7 +362,7 @@ blocks are enough.
 
 
 
-\### `tb\_fsm\_101.v`
+### `tb_fsm_101.v`
 
 
 
@@ -376,11 +376,11 @@ It contains:
 
 
 
-1\. \*\*Clock generator\*\*:
+1. **Clock generator**:
 
 &#x20;  ```verilog
 
-&#x20;  always #5 clk = \~clk;
+&#x20;  always #5 clk = ~clk;
 
 &#x20;  ```
 
@@ -390,17 +390,17 @@ It contains:
 
 
 
-2\. \*\*Initial values\*\*: `clk = 0`, `rst = 1`, `din = 0`.
+2. **Initial values**: `clk = 0`, `rst = 1`, `din = 0`.
 
 
 
-3\. \*\*Waveform dump\*\*:
+3. **Waveform dump**:
 
 &#x20;  ```verilog
 
-&#x20;  $dumpfile("tb\_fsm\_101.vcd");
+&#x20;  $dumpfile("tb_fsm_101.vcd");
 
-&#x20;  $dumpvars(0, tb\_fsm\_101);
+&#x20;  $dumpvars(0, tb_fsm_101);
 
 &#x20;  ```
 
@@ -408,17 +408,17 @@ It contains:
 
 
 
-4\. \*\*Stimulus sequence\*\*: three sequences separated by "breaks"
+4. **Stimulus sequence**: three sequences separated by "breaks"
 
 &#x20;  (periods of `din = 0` that reset the FSM to `S0`):
 
 
 
-&#x20;  - \*\*"101"\*\*: should be detected once (one pulse in `dout`).
+&#x20;  - **"101"**: should be detected once (one pulse in `dout`).
 
-&#x20;  - \*\*"1100"\*\*: should \*\*not\*\* be detected.
+&#x20;  - **"1100"**: should **not** be detected.
 
-&#x20;  - \*\*"10101"\*\*: should be detected \*\*twice\*\* (overlap: the last "1"
+&#x20;  - **"10101"**: should be detected **twice** (overlap: the last "1"
 
 &#x20;    of the first "101" is also the first "1" of the second "101").
 
@@ -428,9 +428,9 @@ The testbench declares:
 
 
 
-\- `reg clk, rst, din;` for the three inputs.
+- `reg clk, rst, din;` for the three inputs.
 
-\- `wire dout;` for the output.
+- `wire dout;` for the output.
 
 
 
@@ -440,7 +440,7 @@ The testbench instantiates the design as `DUT`:
 
 ```verilog
 
-fsm\_101 DUT (
+fsm_101 DUT (
 
 &#x20;   .clk  (clk),
 
@@ -460,13 +460,13 @@ The simulation ends at `$finish`, which occurs at 170 ns.
 
 
 
-\#### Timing details
+#### Timing details
 
 
 
 The clock period is 10 ns. Posedges occur at 5, 15, 25, 35, ... ns.
 
-`din` is changed \*\*at the middle of the low phase\*\* (i.e., at the
+`din` is changed **at the middle of the low phase** (i.e., at the
 
 falling edge, t = 10, 20, 30, ... ns), so that it is stable for 5 ns
 
@@ -486,7 +486,7 @@ next bit of `din`.
 
 
 
-\### `fsm\_101.ocxproj`
+### `fsm_101.ocxproj`
 
 
 
@@ -498,7 +498,7 @@ are:
 
 ```ini
 
-\[Language]
+[Language]
 
 Primary=Verilog
 
@@ -506,19 +506,19 @@ VerilogStandard=2001
 
 
 
-\[Files]
+[Files]
 
 Count=2
 
-File0=fsm\_101.v
+File0=fsm_101.v
 
-File1=tb\_fsm\_101.v
+File1=tb_fsm_101.v
 
 
 
-\[Simulation]
+[Simulation]
 
-TopEntity=tb\_fsm\_101
+TopEntity=tb_fsm_101
 
 RunTime=200ns
 
@@ -532,17 +532,17 @@ Key points:
 
 
 
-\- `Primary=Verilog` selects the Verilog toolchain.
+- `Primary=Verilog` selects the Verilog toolchain.
 
-\- `File0` is the design file.
+- `File0` is the design file.
 
-\- `File1` is the testbench.
+- `File1` is the testbench.
 
-\- `TopEntity=tb\_fsm\_101` tells OpenCircuitX to simulate the testbench,
+- `TopEntity=tb_fsm_101` tells OpenCircuitX to simulate the testbench,
 
 &#x20; not the design module directly.
 
-\- `RunTime=200ns` is the maximum simulation time. The testbench calls
+- `RunTime=200ns` is the maximum simulation time. The testbench calls
 
 &#x20; `$finish` at 170 ns, so the effective end is driven by `$finish`.
 
@@ -550,7 +550,7 @@ Key points:
 
 
 
-\### `README.md`
+### `README.md`
 
 
 
@@ -560,31 +560,31 @@ execution procedure.
 
 
 
-\---
+---
 
 
 
-\## What is an FSM
+## What is an FSM
 
 
 
-A \*\*finite state machine\*\* is a circuit that:
+A **finite state machine** is a circuit that:
 
 
 
-\- has a \*\*finite number of states\*\*;
+- has a **finite number of states**;
 
-\- at each clock edge, moves from its current state to a \*\*next state\*\*,
+- at each clock edge, moves from its current state to a **next state**,
 
 &#x20; according to its inputs;
 
-\- produces its \*\*output\*\* from the current state (Moore) or from the
+- produces its **output** from the current state (Moore) or from the
 
 &#x20; current state and the inputs (Mealy).
 
 
 
-FSMs are the \*\*control units\*\* of digital systems: they decide what
+FSMs are the **control units** of digital systems: they decide what
 
 happens next, when a sequence is complete, what order to execute
 
@@ -594,29 +594,29 @@ games are full of FSMs.
 
 
 
-\### Moore vs. Mealy
+### Moore vs. Mealy
 
 
 
-In this example we use a \*\*Moore\*\* FSM: the output depends \*\*only on
+In this example we use a **Moore** FSM: the output depends **only on
 
-the current state\*\*. In particular:
+the current state**. In particular:
 
 
 
-\- `dout = 1` only when `state == S3`.
+- `dout = 1` only when `state == S3`.
 
-\- There is no combinational path from `din` to `dout` (the output
+- There is no combinational path from `din` to `dout` (the output
 
 &#x20; changes only on clock edges, when `state` changes).
 
 
 
-The alternative is a \*\*Mealy\*\* FSM: the output depends on \*\*both the
+The alternative is a **Mealy** FSM: the output depends on **both the
 
-current state and the input\*\*. A Mealy version of this detector
+current state and the input**. A Mealy version of this detector
 
-typically needs \*\*fewer states\*\* (often 3 instead of 4), because the
+typically needs **fewer states** (often 3 instead of 4), because the
 
 output can be asserted in the same cycle that the last bit arrives,
 
@@ -658,15 +658,15 @@ model. If you want to explore the Mealy variant, the testbench is
 
 already set up to drive the stimulus; the only change is in
 
-`fsm\_101.v`.
+`fsm_101.v`.
 
 
 
-\---
+---
 
 
 
-\## State transition table
+## State transition table
 
 
 
@@ -678,25 +678,25 @@ The complete transition table of the FSM (Moore, 4 states):
 
 |---|---|---|---|
 
-| `S0` (IDLE)   | `S0` (IDLE)   | `S1` (GOT\_1)  | 0 |
+| `S0` (IDLE)   | `S0` (IDLE)   | `S1` (GOT_1)  | 0 |
 
-| `S1` (GOT\_1)  | `S2` (GOT\_10) | `S1` (GOT\_1)  | 0 |
+| `S1` (GOT_1)  | `S2` (GOT_10) | `S1` (GOT_1)  | 0 |
 
-| `S2` (GOT\_10) | `S0` (IDLE)   | `S3` (DETECTED) | 0 |
+| `S2` (GOT_10) | `S0` (IDLE)   | `S3` (DETECTED) | 0 |
 
-| `S3` (DETECTED) | `S2` (GOT\_10) | `S1` (GOT\_1) | \*\*1\*\* |
-
-
-
-The transitions from `S3` are the \*\*overlap handling\*\*:
+| `S3` (DETECTED) | `S2` (GOT_10) | `S1` (GOT_1) | **1** |
 
 
 
-\- If `din = 0` in `S3`, the last two bits are "10" (`S2`), which is the
+The transitions from `S3` are the **overlap handling**:
+
+
+
+- If `din = 0` in `S3`, the last two bits are "10" (`S2`), which is the
 
 &#x20; prefix of a potential new "101". So we go to `S2`, not `S0`.
 
-\- If `din = 1` in `S3`, the last bit is "1" (`S1`), which is a valid
+- If `din = 1` in `S3`, the last bit is "1" (`S1`), which is a valid
 
 &#x20; start of a new "101". So we go to `S1`.
 
@@ -704,11 +704,11 @@ The transitions from `S3` are the \*\*overlap handling\*\*:
 
 Without overlap handling, both transitions from `S3` would go to `S0`,
 
-and "10101" would produce only \*\*one\*\* detection instead of two.
+and "10101" would produce only **one** detection instead of two.
 
 
 
-\### Why is `S3` needed at all?
+### Why is `S3` needed at all?
 
 
 
@@ -718,7 +718,7 @@ reset to `S0`. That works for the first detection, but it loses the
 
 information that the "1" just received is a valid prefix of a new
 
-sequence. `S3` is the state that \*\*holds\*\* that information long enough
+sequence. `S3` is the state that **holds** that information long enough
 
 for the output to be seen (it is the "detected" state). The
 
@@ -728,31 +728,31 @@ overlap.
 
 
 
-\---
+---
 
 
 
-\## How to run the example in OpenCircuitX
+## How to run the example in OpenCircuitX
 
 
 
-1\. Start OpenCircuitX.
+1. Start OpenCircuitX.
 
-2\. Select \*\*Open Project\*\*.
+2. Select **Open Project**.
 
-3\. Navigate to:
+3. Navigate to:
 
 &#x20;  ```text
 
-&#x20;  C:\\verilog\\FSM\_101\\fsm\_101.ocxproj
+&#x20;  C:verilogFSM_101fsm_101.ocxproj
 
 &#x20;  ```
 
-4\. Open the project.
+4. Open the project.
 
-5\. Open `tb\_fsm\_101.v` in the HDL Editor if it is not already active.
+5. Open `tb_fsm_101.v` in the HDL Editor if it is not already active.
 
-6\. Press \*\*F6\*\* to run the simulation.
+6. Press **F6** to run the simulation.
 
 
 
@@ -760,23 +760,23 @@ OpenCircuitX will:
 
 
 
-\- pass the project Verilog files to Icarus Verilog;
+- pass the project Verilog files to Icarus Verilog;
 
-\- compile the FSM and the testbench;
+- compile the FSM and the testbench;
 
-\- run the simulation with `vvp`;
+- run the simulation with `vvp`;
 
-\- load the generated VCD waveform data;
+- load the generated VCD waveform data;
 
-\- switch to the \*\*Waveform\*\* tab.
-
-
-
-\---
+- switch to the **Waveform** tab.
 
 
 
-\## Expected result
+---
+
+
+
+## Expected result
 
 
 
@@ -796,7 +796,7 @@ The simulation runs from 0 ns to 170 ns.
 
 | 3 | 35 | 0 | S2 | 0 |
 
-| 4 | 45 | 1 | \*\*S3\*\* | \*\*1\*\* |
+| 4 | 45 | 1 | **S3** | **1** |
 
 | 5 | 55 | 0 | S2 | 0 |
 
@@ -814,11 +814,11 @@ The simulation runs from 0 ns to 170 ns.
 
 | 12 | 125 | 0 | S2 | 0 |
 
-| 13 | 135 | 1 | \*\*S3\*\* | \*\*1\*\* |
+| 13 | 135 | 1 | **S3** | **1** |
 
 | 14 | 145 | 0 | S2 | 0 |
 
-| 15 | 155 | 1 | \*\*S3\*\* | \*\*1\*\* |
+| 15 | 155 | 1 | **S3** | **1** |
 
 | 16 | 165 | — | S3 | 1 |
 
@@ -828,27 +828,27 @@ Summary of detections:
 
 
 
-\- \*\*Slot 4 (t = 45 ns)\*\*: first "101" detected. `dout = 1` from 45 to 55 ns.
+- **Slot 4 (t = 45 ns)**: first "101" detected. `dout = 1` from 45 to 55 ns.
 
-\- \*\*Slot 13 (t = 135 ns)\*\*: first "101" of the "10101" overlap test. `dout = 1` from 135 to 145 ns.
+- **Slot 13 (t = 135 ns)**: first "101" of the "10101" overlap test. `dout = 1` from 135 to 145 ns.
 
-\- \*\*Slot 15 (t = 155 ns)\*\*: second "101" of the "10101" overlap test. `dout = 1` from 155 to 170 ns (end of simulation).
+- **Slot 15 (t = 155 ns)**: second "101" of the "10101" overlap test. `dout = 1` from 155 to 170 ns (end of simulation).
 
 
 
-The "1100" test (slots 7–10) does \*\*not\*\* produce any detection:
+The "1100" test (slots 7–10) does **not** produce any detection:
 
 `dout` stays at 0 throughout.
 
 
 
-The `dout` waveform should show \*\*three pulses\*\*:
+The `dout` waveform should show **three pulses**:
 
 
 
 ```text
 
-dout  \_\_\_\_/----\\\_\_\_\_\_\_/----\\\_\_\_\_/----
+dout  ____/----______/----____/----
 
 &#x20;          ^          ^          ^
 
@@ -858,9 +858,9 @@ dout  \_\_\_\_/----\\\_\_\_\_\_\_/----\\\_\_\_\_/----
 
 
 
-\- First pulse: \*\*"101"\*\* (the simple sequence).
+- First pulse: **"101"** (the simple sequence).
 
-\- Second and third pulses: \*\*"10101"\*\* (two overlapping "101"s).
+- Second and third pulses: **"10101"** (two overlapping "101"s).
 
 
 
@@ -868,73 +868,73 @@ This confirms:
 
 
 
-1\. The FSM detects the basic "101" sequence.
+1. The FSM detects the basic "101" sequence.
 
-2\. It does \*\*not\*\* detect "1100" (no false positives).
+2. It does **not** detect "1100" (no false positives).
 
-3\. It \*\*does\*\* detect "101" twice in "10101" (overlap handling works).
-
-
-
-\---
+3. It **does** detect "101" twice in "10101" (overlap handling works).
 
 
 
-\## Comparison with the previous examples
+---
 
 
 
-This example is the \*\*introduction of the FSM\*\* in the Verilog
+## Comparison with the previous examples
+
+
+
+This example is the **introduction of the FSM** in the Verilog
 
 series. The main differences with previous examples are:
 
 
 
-\- \*\*Two `always` blocks\*\* in the design: one sequential (state
+- **Two `always` blocks** in the design: one sequential (state
 
 &#x20; register), one combinational (next-state + output).
 
-\- \*\*`localparam` for state names\*\*: `S0`, `S1`, `S2`, `S3`.
+- **`localparam` for state names**: `S0`, `S1`, `S2`, `S3`.
 
-\- \*\*The design has state\*\* (4 states) in addition to its input/output
+- **The design has state** (4 states) in addition to its input/output
 
 &#x20; ports.
 
-\- \*\*The output is Moore\*\*: `dout = (state == S3)`.
+- **The output is Moore**: `dout = (state == S3)`.
 
-\- \*\*The testbench applies a serial sequence\*\* (bits, not buses).
+- **The testbench applies a serial sequence** (bits, not buses).
 
-\- \*\*Longer simulation\*\*: 170 ns, with multiple sequences separated by
+- **Longer simulation**: 170 ns, with multiple sequences separated by
 
 &#x20; breaks.
 
 
 
-| Aspect | COUNTER\_4BITS | ALU\_PARAM | ACCUMULATOR | FSM\_101 |
+| Aspect | COUNTER_4BITS | ALU_PARAM | ACCUMULATOR | FSM_101 |
 
 |---|---|---|---|---|
 
-| Design file | `counter\_4bits.v` | `alu\_param.v` | `accumulator.v` | `fsm\_101.v` |
+| Design file | `counter_4bits.v` | `alu_param.v` | `accumulator.v` | `fsm_101.v` |
 
-| Logic type | Sequential | Combinational | Sequential + arith. | \*\*Sequential + combinational (FSM)\*\* |
+| Logic type | Sequential | Combinational | Sequential + arith. | **Sequential + combinational (FSM)** |
 
-| Clock | yes | no | yes | \*\*yes\*\* |
+| Clock | yes | no | yes | **yes** |
 
-| Reset | yes (async) | no | yes (async) | \*\*yes (async)\*\* |
+| Reset | yes (async) | no | yes (async) | **yes (async)** |
 
-| Enable | yes | no | yes | \*\*no\*\* |
+| Enable | yes | no | yes | **no** |
 
-| State | 4-bit counter | none | WIDTH-bit accumulator | \*\*2-bit state (4 states)\*\* |
+| State | 4-bit counter | none | WIDTH-bit accumulator | **2-bit state (4 states)** |
 
-| Number of `always` blocks | 1 | 1 | 1 | \*\*2\*\* |
+| Number of `always` blocks | 1 | 1 | 1 | **2** |
 
-| Inputs | clk, rst, en | a, b, op | clk, rst, en, din | \*\*clk, rst, din\*\* |
+| Inputs | clk, rst, en | a, b, op | clk, rst, en, din | **clk, rst, din** |
 
-| Outputs | q\[3:0] | y, flags | acc\[W-1:0] | \*\*dout\*\* |
+| Outputs | q[3:0] | y, flags | acc[W-1:0] | **dout** |
 
-| New construct | `always @(posedge clk)` | `always @(\*)`, `case` | replication | \*\*Two-block pattern, Moore FSM\*\* |
+| New construct | `always @(posedge clk)` | `always @(*)`, `case` | replication | **Two-block pattern, Moore FSM** |
 
-| Test duration | ≈320 ns | 260 ns | 140 ns | \*\*170 ns\*\* |
+| Test duration | ≈320 ns | 260 ns | 140 ns | **170 ns** |
 
 
 
@@ -944,35 +944,35 @@ with the QSPICE version of the same 101 detector:
 
 
 
-\- Both should produce \*\*three pulses\*\* (one for "101", two for "10101").
+- Both should produce **three pulses** (one for "101", two for "10101").
 
-\- The QSPICE version uses an external clock and a PWL source as
+- The QSPICE version uses an external clock and a PWL source as
 
 &#x20; stimulus; the Verilog version uses a testbench with
 
-&#x20; `always #5 clk = \~clk;` and timed assignments.
+&#x20; `always #5 clk = ~clk;` and timed assignments.
 
-\- The detection instants should be at the same clock edges (relative to
+- The detection instants should be at the same clock edges (relative to
 
 &#x20; the stimulus).
 
 
 
-\---
+---
 
 
 
-\## Generated files
+## Generated files
 
 
 
-After pressing \*\*F6\*\*, Icarus Verilog creates:
+After pressing **F6**, Icarus Verilog creates:
 
 
 
 ```text
 
-tb\_fsm\_101.vcd
+tb_fsm_101.vcd
 
 ```
 
@@ -994,15 +994,15 @@ project and does not need to be committed to version control.
 
 
 
-\---
+---
 
 
 
-\## Why the RTL View does not show a schematic
+## Why the RTL View does not show a schematic
 
 
 
-In the current OpenCircuitX versions, the \*\*RTL View\*\* parses \*\*VHDL only\*\*.
+In the current OpenCircuitX versions, the **RTL View** parses **VHDL only**.
 
 It does not generate a schematic from Verilog source, and it does not read
 
@@ -1014,11 +1014,11 @@ Therefore, for this Verilog example:
 
 
 
-\- the \*\*HDL Editor\*\* works;
+- the **HDL Editor** works;
 
-\- the \*\*Waveform Viewer\*\* works;
+- the **Waveform Viewer** works;
 
-\- the \*\*RTL View\*\* will not show a gate-level schematic.
+- the **RTL View** will not show a gate-level schematic.
 
 
 
@@ -1030,15 +1030,15 @@ as Yosys followed by `netlistsvg`, or use a VHDL equivalent for the RTL View.
 
 
 
-\---
+---
 
 
 
-\## Troubleshooting
+## Troubleshooting
 
 
 
-\### `F6` does nothing or reports that the simulator is not found
+### `F6` does nothing or reports that the simulator is not found
 
 
 
@@ -1046,13 +1046,13 @@ Configure the Icarus Verilog paths:
 
 
 
-1\. Open \*\*Tools > Settings\*\*.
+1. Open **Tools > Settings**.
 
-2\. Set `iverilog` to the path of `iverilog.exe`.
+2. Set `iverilog` to the path of `iverilog.exe`.
 
-3\. Set `vvp` to the path of `vvp.exe`.
+3. Set `vvp` to the path of `vvp.exe`.
 
-4\. Save and try again.
+4. Save and try again.
 
 
 
@@ -1060,11 +1060,11 @@ If you use OSS CAD Suite, both executables are in its `bin` folder.
 
 
 
-\### Compilation error: `state` or `next\_state` not declared
+### Compilation error: `state` or `next_state` not declared
 
 
 
-Check that both are declared as `reg \[1:0]` at module level (before the
+Check that both are declared as `reg [1:0]` at module level (before the
 
 `always` blocks):
 
@@ -1072,9 +1072,9 @@ Check that both are declared as `reg \[1:0]` at module level (before the
 
 ```verilog
 
-reg \[1:0] state;
+reg [1:0] state;
 
-reg \[1:0] next\_state;
+reg [1:0] next_state;
 
 ```
 
@@ -1084,7 +1084,7 @@ They must be `reg` because they are assigned inside `always` blocks.
 
 
 
-\### Compilation error: `S0` not a valid constant
+### Compilation error: `S0` not a valid constant
 
 
 
@@ -1116,7 +1116,7 @@ declare them inside the `always` block (not allowed).
 
 
 
-\### The `case` has no `default` branch
+### The `case` has no `default` branch
 
 
 
@@ -1138,7 +1138,7 @@ current 4 states, but synthesis tools might emit a warning.
 
 
 
-\### `dout` is always 0
+### `dout` is always 0
 
 
 
@@ -1152,7 +1152,7 @@ S3: begin
 
 &#x20;   dout       = 1'b1;
 
-&#x20;   next\_state = din ? S1 : S2;
+&#x20;   next_state = din ? S1 : S2;
 
 end
 
@@ -1166,7 +1166,7 @@ If `dout` is not assigned in `S3`, it will stay at its default value
 
 
 
-\### `dout` is always 1
+### `dout` is always 1
 
 
 
@@ -1176,7 +1176,7 @@ Check the defaults at the top of the combinational block:
 
 ```verilog
 
-next\_state = state;
+next_state = state;
 
 dout       = 1'b0;
 
@@ -1190,7 +1190,7 @@ value, and once it goes to 1 it will stay there.
 
 
 
-\### `dout` does not pulse when "101" is applied
+### `dout` does not pulse when "101" is applied
 
 
 
@@ -1198,15 +1198,15 @@ Check the transitions:
 
 
 
-\- From `S0` with `din=1`, go to `S1`.
+- From `S0` with `din=1`, go to `S1`.
 
-\- From `S1` with `din=0`, go to `S2`.
+- From `S1` with `din=0`, go to `S2`.
 
-\- From `S2` with `din=1`, go to `S3` (where `dout=1`).
+- From `S2` with `din=1`, go to `S3` (where `dout=1`).
 
-\- From `S3` with `din=0`, go to `S2` (overlap).
+- From `S3` with `din=0`, go to `S2` (overlap).
 
-\- From `S3` with `din=1`, go to `S1` (overlap).
+- From `S3` with `din=1`, go to `S1` (overlap).
 
 
 
@@ -1216,7 +1216,7 @@ time.
 
 
 
-\### The overlap test does not detect twice
+### The overlap test does not detect twice
 
 
 
@@ -1226,7 +1226,7 @@ Check that the transitions from `S3` are:
 
 ```verilog
 
-next\_state = din ? S1 : S2;
+next_state = din ? S1 : S2;
 
 ```
 
@@ -1242,7 +1242,7 @@ the first one and cannot be detected because the FSM has returned to
 
 
 
-\### The simulation ends at 170 ns, not 200 ns
+### The simulation ends at 170 ns, not 200 ns
 
 
 
@@ -1256,11 +1256,11 @@ maximum allowed time; the effective end is driven by `$finish`.
 
 
 
-\---
+---
 
 
 
-\## Optional: command-line verification
+## Optional: command-line verification
 
 
 
@@ -1272,39 +1272,39 @@ example outside OpenCircuitX:
 
 ```bat
 
-cd C:\\verilog\\FSM\_101
+cd C:verilogFSM_101
 
-iverilog -g2012 -o fsm\_101\_sim.vvp fsm\_101.v tb\_fsm\_101.v
+iverilog -g2012 -o fsm_101_sim.vvp fsm_101.v tb_fsm_101.v
 
-vvp fsm\_101\_sim.vvp
+vvp fsm_101_sim.vvp
 
 ```
 
 
 
-This should produce `tb\_fsm\_101.vcd` in the same folder.
+This should produce `tb_fsm_101.vcd` in the same folder.
 
 
 
-\---
+---
 
 
 
-\## Summary
+## Summary
 
 
 
 This example demonstrates the complete Verilog simulation flow in
 
-OpenCircuitX, and it is the first example with a \*\*finite state
+OpenCircuitX, and it is the first example with a **finite state
 
-machine\*\*:
+machine**:
 
 
 
 ```text
 
-fsm\_101.v  +  tb\_fsm\_101.v
+fsm_101.v  +  tb_fsm_101.v
 
 &#x20;       │
 
@@ -1316,7 +1316,7 @@ fsm\_101.v  +  tb\_fsm\_101.v
 
 &#x20;       ▼
 
-&#x20;  tb\_fsm\_101.vcd
+&#x20;  tb_fsm_101.vcd
 
 &#x20;       │
 
@@ -1336,11 +1336,11 @@ sequences:
 
 
 
-\- "101" → one pulse at t = 45 ns;
+- "101" → one pulse at t = 45 ns;
 
-\- "1100" → no pulse;
+- "1100" → no pulse;
 
-\- "10101" → two pulses at t = 135 ns and t = 155 ns (overlap).
+- "10101" → two pulses at t = 135 ns and t = 155 ns (overlap).
 
 
 
